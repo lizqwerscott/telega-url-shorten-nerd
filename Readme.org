@@ -1,0 +1,8 @@
+* telega url shorten nerd
+Use the nerd icons library for displaying icons, sourced from [[https://github.com/zevlg/telega.el/blob/master/contrib/telega-url-shorten.el][telega-url-shorten]].
+* Usage
+#+begin_src elisp
+  (require 'telega-url-shorten-nerd)
+  (add-hook 'telega-load-hook
+            #'global-telega-url-shorten-nerd-mode)
+#+end_src
