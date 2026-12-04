@@ -135,10 +135,10 @@ chats matching this chat filter."
 (defun telega-url-shorten-nerd--text-entity-apply (ent &optional object)
   "Change resulting `telega-display' property by shortening URL."
   (when (and telega-url-shorten-nerd-mode
-           (eq 'textEntityTypeUrl (telega--tl-type (plist-get ent :type)))
-           (not (telega--inhibit-telega-display-p 'telega-url-shorten-nerd)))
-    (let* ((beg (plist-get ent :offset))
-           (end (+ (plist-get ent :offset) (plist-get ent :length)))
+             (eq 'textEntityTypeUrl (telega--tl-type (plist-get ent :type)))
+             (not (telega--inhibit-telega-display-p 'telega-url-shorten-nerd)))
+    (let* ((beg (telega-tl-get0 ent :offset))
+           (end (+ beg (telega-tl-get0 ent :length)))
            (ent-text (telega--desurrogate-apply
                       (if object
                           (substring object beg end)
